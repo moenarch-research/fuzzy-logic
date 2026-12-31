@@ -37,6 +37,47 @@ example (T : TNorm) : ¬ ∀ x y, (T x y : ℝ) = (x + y) / 2 := fun h => by
   rw [T.right_zero] at h1
   norm_num at h1
 
+/-! ### Degrees -/
+
+/-- The five degrees of the chain with `n = 4`. For `n = 0` the only degree is `0`. -/
+example : (List.finRange 5).map (fun k => (degree 4 k : ℝ)) = [0, 1 / 4, 1 / 2, 3 / 4, 1] ∧
+    degree 0 0 = 0 := by
+  refine ⟨?_, degree_zero⟩
+  simp only [List.finRange_succ, List.finRange_zero, List.map_cons, List.map_nil, degree]
+  norm_num [Fin.succ]
+
+/-- The finite tables are the operations on the unit interval, computed at `2/3` and `2/3`: the
+conjunction is `1/3` and the implication to `1/3` is `2/3`. -/
+example : lukasiewicz (degree 3 2) (degree 3 2) = degree 3 1 ∧
+    lukasiewicz.residuum (degree 3 2) (degree 3 1) = degree 3 2 ∧
+    lukConj (n := 3) 2 2 = 1 ∧ lukImp (n := 3) 2 1 = 2 := by
+  refine ⟨Subtype.ext ?_, Subtype.ext ?_, by decide, by decide⟩
+  · rw [coe_lukasiewicz]; norm_num [degree]
+  · rw [coe_residuum_lukasiewicz]; norm_num [degree]
+
+/-- The degree of a proposition is `1` or `0`. A conjunction of propositions goes to the t-norm of
+the degrees and an implication to the residuum, and the negation of a t-norm exchanges `0` and
+`1`. -/
+example (T : TNorm) (p q : Prop) : ofProp True = 1 ∧ ofProp False = 0 ∧
+    ofProp (p ∧ q) = T (ofProp p) (ofProp q) ∧
+    ofProp (p → q) = T.residuum (ofProp p) (ofProp q) ∧ ofProp (¬ p) = T.neg (ofProp p) := by
+  refine ⟨ofProp_eq_one_iff.mpr trivial, by simp [ofProp], ?_, ?_, ?_⟩
+  · exact (eval_ofProp T ![p, q] (atom 0 ＆ atom 1 : Formula (Fin 2))).symm
+  · exact (eval_ofProp T ![p, q] (atom 0 ⟶ atom 1 : Formula (Fin 2))).symm
+  · exact (eval_ofProp T (fun _ => p) (neg (atom ()))).symm
+
+/-- The degrees of a heap are cut off at `1`: one grain of four, and five grains of two. -/
+example : (heap 4 1 : ℝ) = 1 / 4 ∧ heap 2 5 = 1 := by
+  constructor
+  · norm_num [heap]
+  · exact Subtype.ext (by norm_num [heap])
+
+/-- `iterate` takes the members `0, …, n - 1` and not the member `n`. -/
+example (T : TNorm) (f : ℕ → I) : T.iterate f 0 = 1 ∧ T.iterate f 1 = f 0 ∧
+    T.iterate f 3 = T (T (f 0) (f 1)) (f 2) := by
+  simp only [TNorm.iterate, T.right_one, true_and]
+  rw [T.comm (f 1), T.comm (f 2)]
+
 /-! ### Continuity: the two notions differ, and one of them can fail altogether -/
 
 example : godel.LeftContinuous ∧ godel.IsContinuous :=
@@ -122,6 +163,25 @@ example (v : ℕ → I) (h0 : v 0 = 1) (h1 : v 0 ≤ v 1) : (atom 1).eval produc
   rintro ψ (rfl | rfl)
   · exact h0
   · exact isContinuous_product.leftContinuous.residuum_eq_one_iff.mpr h1
+
+/-- `⊤` has the value `1`, is true classically, and is provable. An atom is none of these. -/
+example : (∀ (T : TNorm) (v : ℕ → I), (top : Formula ℕ).eval T v = 1) ∧
+    (∀ v : ℕ → Prop, (top : Formula ℕ).Holds v) ∧ Provable ∅ (top : Formula ℕ) ∧
+    ¬ Provable ∅ (atom 0 : Formula ℕ) := by
+  refine ⟨fun T v => ?_, fun v => id, .a7 bot, fun h => ?_⟩
+  · exact (eval_ofProp T (fun _ => False) (top : Formula ℕ)).trans (ofProp_eq_one_iff.mpr id)
+  · exact h.isTautology isContinuous_godel |>.holds fun _ => False
+
+/-- The value of a strong power is the iterated t-norm: at `1/2` the square is `1/4` for the product
+and `0` for Łukasiewicz. The power `0` is `⊤`. -/
+example : (((atom ()).pow 2).eval product (fun _ => half) : ℝ) = 1 / 4 ∧
+    (((atom ()).pow 2).eval lukasiewicz (fun _ => half) : ℝ) = 0 ∧
+    ((atom ()).pow 0).eval godel (fun _ => half) = 1 := by
+  have h {T : TNorm} (hT : T.IsContinuous) : ((atom ()).pow 2).eval T (fun _ => half) =
+      T half (T half 1) := congrArg _ (congrArg _ (eval_top _ hT.leftContinuous))
+  refine ⟨?_, ?_, eval_top _ isContinuous_godel.leftContinuous⟩
+  · rw [h isContinuous_product, right_one, product_apply, Set.Icc.coe_mul, coe_half]; norm_num
+  · rw [h isContinuous_lukasiewicz, right_one, coe_lukasiewicz, coe_half]; norm_num
 
 /-- The exponent in the deduction theorem is needed: `p ⊢ p & p`, but `p → p & p` is not provable
 without contraction. -/

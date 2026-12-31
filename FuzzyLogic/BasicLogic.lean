@@ -129,13 +129,16 @@ variable {T : TNorm} (v : α → I)
 
 theorem eval_neg : (neg φ).eval T v = T.neg (φ.eval T v) := rfl
 
+/-- Truth has the value `1`. -/
 theorem eval_top (hT : T.LeftContinuous) : (top : Formula α).eval T v = 1 :=
   hT.residuum_eq_one_iff.mpr le_rfl
 
+/-- For a continuous t-norm the value of the weak conjunction is the minimum. -/
 theorem eval_min (hT : T.IsContinuous) :
     (φ.min ψ).eval T v = φ.eval T v ⊓ ψ.eval T v :=
   hT.leftContinuous.isContinuous_iff_divisible.mp hT _ _
 
+/-- For a continuous t-norm the value of the disjunction is the maximum. -/
 theorem eval_max (hT : T.IsContinuous) :
     (φ.max ψ).eval T v = φ.eval T v ⊔ ψ.eval T v :=
   (eval_min v hT).trans (hT.leftContinuous.max_eq _ _).symm
@@ -188,6 +191,7 @@ theorem Provable.isTautology (h : Provable ∅ φ) {T : TNorm} (hT : T.IsContinu
 
 namespace Provable
 
+/-- More axioms prove more. -/
 theorem mono (h : Provable Γ φ) (hΓ : Γ ⊆ Δ) : Provable Δ φ := by
   induction h with
   | hyp h => exact .hyp (hΓ h)
@@ -201,6 +205,7 @@ theorem mono (h : Provable Γ φ) (hΓ : Γ ⊆ Δ) : Provable Δ φ := by
   | a6 => exact .a6 _ _ _
   | a7 => exact .a7 _
 
+/-- Implication is transitive. -/
 theorem trans (h : Provable Γ (φ ⟶ ψ)) (h' : Provable Γ (ψ ⟶ χ)) : Provable Γ (φ ⟶ χ) :=
   ((a1 φ ψ χ).mp h).mp h'
 
@@ -227,9 +232,11 @@ theorem top_intro : Provable Γ (top : Formula α) := refl bot
 theorem mp_imp (φ ψ : Formula α) : Provable Γ ((φ ⟶ ψ) ＆ φ ⟶ ψ) :=
   (refl (φ ⟶ ψ)).uncurry
 
+/-- Two formulas prove their strong conjunction. -/
 theorem conj_intro (φ ψ : Formula α) : Provable Γ (φ ⟶ ψ ⟶ φ ＆ ψ) :=
   (refl (φ ＆ ψ)).curry
 
+/-- A strong conjunction implies its second member. -/
 theorem conj_right (φ ψ : Formula α) : Provable Γ (φ ＆ ψ ⟶ ψ) :=
   (a3 φ ψ).trans (a2 ψ φ)
 
@@ -238,6 +245,7 @@ theorem conj_mono {φ' ψ' : Formula α} (h : Provable Γ (φ ⟶ φ')) (h' : Pr
     Provable Γ (φ ＆ ψ ⟶ φ' ＆ ψ') :=
   (h.trans (h'.trans (conj_intro φ' ψ').swap).swap).uncurry
 
+/-- The strong conjunction is associative, in one direction. -/
 theorem conj_assoc (φ ψ χ : Formula α) : Provable Γ (φ ＆ ψ ＆ χ ⟶ φ ＆ (ψ ＆ χ)) := by
   have h : Provable Γ (φ ⟶ ψ ⟶ χ ⟶ φ ＆ (ψ ＆ χ)) :=
     (conj_intro φ (ψ ＆ χ)).trans (a5b ψ χ _)

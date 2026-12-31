@@ -57,14 +57,17 @@ theorem degree_zero : degree n 0 = 0 := Subtype.ext (by simp [degree])
 theorem degree_last (hn : n ≠ 0) : degree n (Fin.last n) = 1 :=
   Subtype.ext (by simp [degree, hn])
 
+/-- The degrees are in the same order as the numbers. -/
 theorem degree_le_degree (hn : n ≠ 0) {i j : Fin (n + 1)} : degree n i ≤ degree n j ↔ i ≤ j := by
   have hn' : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_ne_zero hn
   change (i / n : ℝ) ≤ j / n ↔ _
   rw [div_le_div_iff_of_pos_right hn', Nat.cast_le, Fin.le_def]
 
+/-- Different numbers have different degrees. -/
 theorem degree_injective (hn : n ≠ 0) : Function.Injective (degree n) := fun _ _ h =>
   le_antisymm ((degree_le_degree hn).mp h.le) ((degree_le_degree hn).mp h.ge)
 
+/-- Only the last number has the degree `1`. -/
 theorem degree_eq_one_iff (hn : n ≠ 0) {i : Fin (n + 1)} : degree n i = 1 ↔ i = Fin.last n := by
   rw [← degree_last hn, (degree_injective hn).eq_iff]
 

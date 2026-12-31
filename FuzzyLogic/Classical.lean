@@ -40,9 +40,11 @@ def Formula.Holds (v : α → Prop) : Formula α → Prop
 
 theorem holds_neg {v : α → Prop} : (neg φ).Holds v ↔ ¬ φ.Holds v := Iff.rfl
 
+/-- For classical truth the weak conjunction is "and". -/
 theorem holds_min {v : α → Prop} : (φ.min ψ).Holds v ↔ φ.Holds v ∧ ψ.Holds v := by
   simp only [Formula.min, Holds]; tauto
 
+/-- For classical truth the disjunction is "or". -/
 theorem holds_max {v : α → Prop} : (φ.max ψ).Holds v ↔ φ.Holds v ∨ ψ.Holds v := by
   simp only [Formula.max, holds_min, Holds]; tauto
 
@@ -94,12 +96,14 @@ theorem max_elim (h : Provable Γ (φ ⟶ χ)) (h' : Provable Γ (ψ ⟶ χ)) :
       Provable Γ (A ⟶ φ.max ψ ⟶ χ) := (hA.uncurry.trans hB).curry.swap
   exact ((a6 φ ψ _).mp (post h₁ h')).mp (post h₂ h)
 
+/-- From a formula and its negation anything follows. -/
 theorem exfalso (φ ψ : Formula α) : Provable Γ (neg φ ⟶ φ ⟶ ψ) :=
   ((mp_imp φ bot).trans (a7 ψ)).curry
 
 variable (hΓ : excludedMiddle α ⊆ Γ)
 include hΓ
 
+/-- With excluded middle, what follows from `φ` and from `¬φ` is provable. -/
 theorem by_cases (h : Provable Γ (φ ⟶ χ)) (h' : Provable Γ (neg φ ⟶ χ)) : Provable Γ χ :=
   (max_elim h h').mp (hyp (hΓ (Set.mem_range_self φ)))
 
