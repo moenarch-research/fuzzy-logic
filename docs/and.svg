@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="The degree of x and 0.6 for three readings of and">
+<path d="M62 252.0H510" stroke="var(--line)" stroke-width="1" fill="none"/>
+<text x="52" y="257.0" style="text-anchor:end;font-size:13.5px;fill:var(--soft)">0</text>
+<path d="M62 179.3H510" stroke="var(--line)" stroke-width="1" fill="none"/>
+<text x="52" y="184.3" style="text-anchor:end;font-size:13.5px;fill:var(--soft)">0.2</text>
+<path d="M62 106.7H510" stroke="var(--line)" stroke-width="1" fill="none"/>
+<text x="52" y="111.7" style="text-anchor:end;font-size:13.5px;fill:var(--soft)">0.4</text>
+<path d="M62 34.0H510" stroke="var(--line)" stroke-width="1" fill="none"/>
+<text x="52" y="39.0" style="text-anchor:end;font-size:13.5px;fill:var(--soft)">0.6</text>
+<text x="62.0" y="272" style="font-size:13.5px;fill:var(--soft)">0</text>
+<text x="241.2" y="272" style="font-size:13.5px;fill:var(--soft)">0.4</text>
+<text x="330.8" y="272" style="font-size:13.5px;fill:var(--soft)">0.6</text>
+<text x="420.4" y="272" style="font-size:13.5px;fill:var(--soft)">0.8</text>
+<text x="510.0" y="272" style="font-size:13.5px;fill:var(--soft)">1</text>
+<text x="286.0" y="292" style="font-size:13.5px;fill:var(--soft)">x</text>
+<text x="52" y="16" style="text-anchor:start;font-size:13.5px;fill:var(--soft)">degree of “x and 0.6”</text>
+<path d="M62.0 252.0L330.8 34.0L510.0 34.0" stroke="var(--accent)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path d="M62.0 252.0L510.0 34.0" stroke="var(--ink)" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M62.0 252.0L241.2 252.0L510.0 34.0" stroke="var(--mark)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<text x="245.7" y="88.5" style="text-anchor:end;font-size:14.5px">minimum</text>
+<text x="330.8" y="99.4" style="text-anchor:middle;font-size:14.5px">product</text>
+<text x="384.6" y="164.8" style="text-anchor:start;font-size:14.5px">Łukasiewicz</text>
+</svg>
