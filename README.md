@@ -4,6 +4,8 @@
 
 Triangular norms on the unit interval and Hájek’s basic fuzzy logic, in Lean 4 on top of Mathlib.
 
+**[Tour with examples](https://moenarch-research.github.io/fuzzy-logic/)** · [all definitions and theorems](https://moenarch-research.github.io/fuzzy-logic/reference/)
+
 ## Contents
 
 | Module | What it covers |
@@ -46,6 +48,14 @@ Then `import FuzzyLogic`, or a single module. Version 0.1.0 is built with Lean 4
 The logic is propositional. BL is proved sound for continuous t-norms. Its completeness (Hájek for BL-algebras, Cignoli, Esteva, Godo and Torrens for continuous t-norms) is not formalised, and there is no class of BL-algebras. The only completeness theorem here is the one for BL with excluded middle and classical valuations.
 
 Contraction is shown to single out the minimum among all t-norms. For double negation the library proves only that it is a tautology iff the negation of the t-norm is an involution. The representation of continuous t-norms as ordinal sums (Mostert and Shields), and that a continuous t-norm with involutive negation is isomorphic to the one of Łukasiewicz, are not formalised.
+
+## Related work
+
+* [formal-papers](https://github.com/google-deepmind/formal-papers), a large collection of formalised papers, covers more of the subject. It has t-norms with their residua, the theorem of Mostert and Shields on ordinal sums, many fuzzy implications, BL-algebras with completeness of BL for BL-chains and for finite products of Łukasiewicz algebras, and Łukasiewicz logic with standard completeness and a decision procedure. This library is smaller and depends only on Mathlib. It treats the sorites, proves which t-norms satisfy contraction and excluded middle, and that BL with excluded middle is classical logic.
+* [Lean-Tnorms](https://github.com/NoahW314/Lean-Tnorms) formalises parts of the book on triangular norms by Klement, Mesiar and Pap, among them additive generators and pseudo-inverses. It has no logical calculus.
+* [lukasiewicz-many-valued-logic-lean](https://github.com/alexeyev/lukasiewicz-many-valued-logic-lean) proves the axioms of BL sound for MV-algebras, the algebras of Łukasiewicz logic.
+* [residuation-gradient-uncertainty-lean](https://github.com/jrobert1430-cyber/residuation-gradient-uncertainty-lean) is about the derivatives of t-norms and their residua, as they are used in machine learning.
+* [linglib](https://github.com/linglib-community/linglib) treats the sorites without degrees, as a question of tolerant relations between neighbouring cases.
 
 ## Checks
 
