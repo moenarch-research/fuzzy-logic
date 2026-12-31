@@ -77,6 +77,7 @@ theorem leftContinuous_iff_galoisConnection :
 
 /-! ### Explicit residua -/
 
+/-- The residuum of the minimum is the Gödel implication: `1` if `x ≤ y`, and `y` otherwise. -/
 theorem galoisConnection_godel (x : I) :
     GaloisConnection (godel x) fun y => if x ≤ y then 1 else y := by
   intro z y
@@ -90,6 +91,7 @@ theorem galoisConnection_godel (x : I) :
 theorem residuum_godel_apply (x y : I) : godel.residuum x y = if x ≤ y then 1 else y := by
   rw [residuum_eq_of_galoisConnection galoisConnection_godel]
 
+/-- The residuum of the Łukasiewicz t-norm is `min 1 (1 - x + y)`. -/
 theorem galoisConnection_lukasiewicz (x : I) : GaloisConnection (lukasiewicz x) fun y =>
     ⟨min 1 (1 - x + y), le_min zero_le_one (add_nonneg (one_sub_nonneg x) y.2.1),
       min_le_left _ _⟩ := by
@@ -104,6 +106,7 @@ theorem coe_residuum_lukasiewicz (x y : I) :
     (lukasiewicz.residuum x y : ℝ) = min 1 (1 - x + y : ℝ) := by
   rw [residuum_eq_of_galoisConnection galoisConnection_lukasiewicz]
 
+/-- The residuum of the product is `1` if `x ≤ y`, and `y / x` otherwise. -/
 theorem galoisConnection_product (x : I) : GaloisConnection (product x) fun y =>
     if h : x ≤ y then 1 else ⟨y / x, div_mem y.2.1 x.2.1 (le_of_not_ge h)⟩ := by
   intro z y
@@ -121,6 +124,7 @@ theorem coe_residuum_product (x y : I) :
   dsimp only
   split_ifs <;> rfl
 
+/-- The residuum of the nilpotent minimum is `1` if `x ≤ y`, and `max (1 - x) y` otherwise. -/
 theorem galoisConnection_nilpotentMin (x : I) :
     GaloisConnection (nilpotentMin x) fun y => if x ≤ y then 1 else max (σ x) y := by
   intro z y
@@ -168,6 +172,7 @@ namespace LeftContinuous
 variable (h : T.LeftContinuous)
 include h
 
+/-- The adjunction between a left-continuous t-norm and its residuum. -/
 theorem le_residuum_iff : z ≤ T.residuum x y ↔ T x z ≤ y :=
   (h.galoisConnection x z y).symm
 
@@ -180,6 +185,7 @@ theorem residuum_eq_one_iff : T.residuum x y = 1 ↔ x ≤ y := by
   rw [← T.right_one x, ← h.le_residuum_iff, T.right_one]
   exact ⟨fun h => h.ge, fun h => le_antisymm unitInterval.le_one' h⟩
 
+/-- An implication from full truth has the value of its consequent. -/
 theorem one_residuum (y : I) : T.residuum 1 y = y :=
   eq_of_forall_le_iff fun z => by rw [h.le_residuum_iff, T.left_one]
 
@@ -242,10 +248,12 @@ theorem isContinuous_iff_divisible :
 
 /-! ### Negation, excluded middle and contraction -/
 
+/-- Only full falsity has a negation that is fully true. -/
 theorem neg_eq_one_iff : T.neg x = 1 ↔ x = 0 := by
   rw [neg, h.residuum_eq_one_iff]
   exact ⟨fun hx => le_antisymm hx unitInterval.nonneg', fun hx => hx.le⟩
 
+/-- The strong conjunction of a degree with its negation is `0`. -/
 theorem mul_neg (x : I) : T x (T.neg x) = 0 :=
   le_antisymm (h.mul_residuum_le x 0) unitInterval.nonneg'
 
@@ -314,11 +322,13 @@ theorem LeftContinuous.neg_eq (h : T.LeftContinuous) (hz : ∀ x y, T x y = 0 �
   · exact h.neg_eq_one_iff.mpr hx
   · exact (hz x _ (h.mul_neg x)).resolve_left hx
 
+/-- The minimum has no zero divisors. -/
 theorem godel_eq_zero (x y : I) (h : godel x y = 0) : x = 0 ∨ y = 0 := by
   rcases min_choice x y with h' | h'
   · exact .inl (h' ▸ h)
   · exact .inr (h' ▸ h)
 
+/-- The product has no zero divisors. -/
 theorem product_eq_zero (x y : I) (h : product x y = 0) : x = 0 ∨ y = 0 :=
   mul_eq_zero.mp h
 

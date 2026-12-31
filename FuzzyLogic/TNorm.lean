@@ -69,12 +69,14 @@ theorem assoc : T (T x y) z = T x (T y z) := T.assoc' x y z
 theorem mono_right : Monotone (T x) := T.mono' x
 
 variable {x y z} in
+/-- A t-norm is monotone in both arguments together. -/
 theorem mono {x' y' : I} (hx : x ≤ x') (hy : y ≤ y') : T x y ≤ T x' y' :=
   calc T x y ≤ T x y' := T.mono_right x hy
     _ = T y' x := T.comm x y'
     _ ≤ T y' x' := T.mono_right y' hx
     _ = T x' y' := T.comm y' x'
 
+/-- A t-norm lies below its first argument. -/
 theorem le_left : T x y ≤ x := by
   simpa using T.mono_right x (le_one' : y ≤ 1)
 
@@ -193,6 +195,7 @@ theorem drastic_le : drastic ≤ T := fun x y => by
   · rw [h', T.right_one]
   · exact nonneg'
 
+/-- The Łukasiewicz t-norm lies below the product. -/
 theorem lukasiewicz_le_product : lukasiewicz ≤ product := fun x y =>
   max_le (x * y : I).2.1 (by
     have := mul_nonneg (one_sub_nonneg x) (one_sub_nonneg y)
@@ -219,6 +222,8 @@ def IsContinuous : Prop :=
 
 variable {T}
 
+/-- Left-continuity in the sense of topology is left-continuity in the sense of order: suprema are
+preserved. -/
 theorem leftContinuous_iff_leftOrdContinuous :
     T.LeftContinuous ↔ ∀ x, LeftOrdContinuous (T x) :=
   forall_congr' fun x =>
@@ -227,6 +232,7 @@ theorem leftContinuous_iff_leftOrdContinuous :
 theorem IsContinuous.continuous_right (h : T.IsContinuous) (x : I) : Continuous (T x) :=
   h.comp (continuous_const.prodMk continuous_id)
 
+/-- A continuous t-norm is left-continuous. -/
 theorem IsContinuous.leftContinuous (h : T.IsContinuous) : T.LeftContinuous :=
   fun x _ => (h.continuous_right x).continuousWithinAt
 
@@ -264,13 +270,16 @@ theorem isContinuous_iff : T.IsContinuous ↔ ∀ x, Continuous (T x) := by
     obtain ⟨v, hv, hyv⟩ := exists_eventually_le (h u) hu
     filter_upwards [hxu.prod_nhds hyv] with p hp using (T.mono hp.1 hp.2).trans_lt hv
 
+/-- The minimum is continuous. -/
 theorem isContinuous_godel : godel.IsContinuous :=
   continuous_fst.min continuous_snd
 
+/-- The product is continuous. -/
 theorem isContinuous_product : product.IsContinuous :=
   Continuous.subtype_mk
     ((continuous_subtypeVal.comp continuous_fst).mul (continuous_subtypeVal.comp continuous_snd)) _
 
+/-- The Łukasiewicz t-norm is continuous. -/
 theorem isContinuous_lukasiewicz : lukasiewicz.IsContinuous :=
   Continuous.subtype_mk (continuous_const.max
     (((continuous_subtypeVal.comp continuous_fst).add

@@ -14,6 +14,17 @@ namespace FuzzyLogicTest
 
 open FuzzyLogic TNorm Formula
 
+/-- The two finite implications are the residua of the two finite conjunctions: `k` is at most
+`i ⇒ j` iff the conjunction of `i` and `k` is at most `j`. This determines an implication. -/
+example : ∀ i j k : Fin 6,
+    (lukConj i k ≤ j ↔ k ≤ lukImp i j) ∧ (min i k ≤ j ↔ k ≤ godelImp i j) := by
+  decide +kernel
+
+/-- The finite Łukasiewicz conjunction is commutative and associative, and `n` is its unit. -/
+example : ∀ i j k : Fin 6, lukConj i j = lukConj j i ∧
+    lukConj (lukConj i j) k = lukConj i (lukConj j k) ∧ lukConj i 5 = i := by
+  decide +kernel
+
 /-- Shorthand for atoms. -/
 local notation "p" => (atom 0 : Formula (Fin 3))
 /-- Shorthand for atoms. -/
@@ -78,8 +89,8 @@ example : ∀ φ ∈ [((p ⟶ q) ⟶ p) ⟶ p, (p).max (neg p)],
 example : validLuk 4 ((p ⟶ q).max (q ⟶ p)) ∧ validGodel 4 ((p ⟶ q).max (q ⟶ p)) := by
   decide +kernel
 
-/-- In Łukasiewicz logic two uses of a premise can be contracted to one with two truth values, but not
-with three. With three values, three uses can be contracted to two. -/
+/-- In Łukasiewicz logic two uses of a premise can be contracted to one with two truth values, but
+not with three. With three values, three uses can be contracted to two. -/
 example : validLuk 1 ((p ⟶ p ⟶ q) ⟶ p ⟶ q) ∧ ¬ validLuk 2 ((p ⟶ p ⟶ q) ⟶ p ⟶ q) ∧
     validLuk 2 ((p ⟶ p ⟶ p ⟶ q) ⟶ p ⟶ p ⟶ q) := by
   decide +kernel
